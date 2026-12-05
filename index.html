@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#fff3b8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Unser Tag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a little secretive
+   IDEA: a sealed envelope of clues, opened one stop at a time
+   PICTURE: the route as a string of beads, solved ones glow rosa mexicano
+   COLOUR and TYPE: pastel butter ground, warm brown ink, rosa mexicano accent; Unbounded + Inter
+   LAYOUT: one phone column, route on top, the clue card as the hero */
+:root{color-scheme:light;--bg:#fff3b8;--card:#fffbe8;--line:#f0d97a;--ink:#3a2a10;--soft:#7a6338;--rosa:#e4007c;--gold:#a86f00;--btn:#3a2a10}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,18px) calc(env(safe-area-inset-bottom) + 28px);overflow-x:clip;
+  background:radial-gradient(120% 60% at 50% -10%,#fffdf0 0%,transparent 60%),var(--bg)}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,8vw,40px)}h2{font-size:clamp(26px,7vw,32px)}
+p{margin:0}.soft{color:var(--soft)}.small{font-size:14px}
+.route{display:flex;align-items:center;gap:6px;padding:4px 0}
+.route i{flex:1;height:2px;background:var(--line)}
+.route b{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.route b.done{background:var(--rosa);border-color:var(--rosa);box-shadow:0 0 12px var(--rosa)}
+.route b.now{border-color:var(--rosa);background:transparent;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(228,0,124,.18)}}
+.kicker{font-size:14px;color:var(--gold);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(168,111,0,.12);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;position:relative}
+.card.seal::before{content:"";position:absolute;top:-14px;right:22px;width:28px;height:28px;border-radius:50%;background:var(--rosa);box-shadow:0 4px 14px rgba(228,0,124,.5)}
+.riddle{font-size:19px;line-height:1.5}
+.tipps{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.tipps li{background:#fff1b0;border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:16px}
+ol.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--soft)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 180px;font:600 18px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:52px}
+input:focus{outline:none;border-color:var(--rosa)}
+button,.btn{font:600 17px Inter,sans-serif;min-height:52px;padding:12px 20px;border-radius:14px;border:0;background:var(--btn);color:#fff3b8;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+button.ghost,.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+button.link{background:none;min-height:44px;padding:8px;color:var(--soft);font-weight:400;font-size:14px;text-decoration:underline}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.msg{min-height:24px;font-size:15px;color:var(--rosa);font-weight:600}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiles{display:flex;gap:10px;justify-content:center}.tiles span{width:58px;height:70px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;font:700 30px Unbounded,sans-serif;color:var(--line)}.tiles span.on{border:2px solid var(--rosa);background:var(--card);color:var(--rosa)}
+.ps{font-size:15px;font-style:italic;color:var(--gold);margin-top:-4px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.nav .ghost{min-height:44px;padding:8px 18px;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plan{flex-direction:column;align-items:flex-start;min-height:96px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line)}.plan b{font:700 22px Unbounded,sans-serif;color:var(--rosa)}.plan span{font-weight:400;font-size:15px;color:var(--soft)}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lt{width:46px;min-height:52px;padding:0;font:700 22px Unbounded,sans-serif;background:var(--rosa);color:#fff}.lt.used{opacity:.3}.center{justify-content:center;align-items:center}.center>*{flex:0 0 auto}.small-btn{min-height:44px;padding:8px 16px;font-size:15px}
+.bigheart{font:700 44px Unbounded,sans-serif;color:var(--rosa)}
+.place{font-family:Unbounded,sans-serif;font-size:clamp(28px,8vw,38px);font-weight:700;color:var(--rosa);line-height:1.1}
+.time{font-size:15px;color:var(--soft);white-space:nowrap}
+.hero{text-align:center;padding:30px 0 10px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.heart{width:110px;height:110px}
+.pop{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.dialog{position:fixed;inset:0;background:rgba(58,42,16,.45);display:grid;place-items:center;padding:20px}
+.dialog .card{max-width:380px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><p class="soft">Lädt …</p></main>
+<script src="config.js"></script>
+<script>
+{
+const C = window.CONFIG;
+const app = document.getElementById('app');
+let stops = [];
+const calc = () => { stops = C.stopps.filter(s => s.aktiv !== false && (!s.nurPlan || s.nurPlan === S.plan)); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+  .normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const KEY = 'schnitzeljagd-v2';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e) {}
+S = S || { screen: 'start', i: 0, phase: 'raetsel', tipp: 0 };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch(e) {} };
+const snap = () => ({ screen: S.screen, i: S.i, phase: S.phase, z: S.z || 0, tipp: S.tipp, plan: S.plan || 0 });
+const go = patch => {
+  const keys = Object.keys(patch);
+  if (keys.some(k => k !== 'tipp')) { S.hist = (S.hist || []).concat([snap()]).slice(-50); }
+  Object.assign(S, patch); save(); render(); window.scrollTo(0, 0);
+};
+const back = () => { const h = S.hist || []; if (!h.length) return; Object.assign(S, h.pop()); S.hist = h; save(); render(); window.scrollTo(0, 0); };
+
+const heart = `<svg class="heart" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 C20 66 6 50 6 32 A20 20 0 0 1 50 22 A20 20 0 0 1 94 32 C94 50 80 66 50 88Z" fill="#e4007c"/><path d="M28 24 A12 12 0 0 0 16 36" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/></svg>`;
+
+function route() {
+  const total = stops.length, done = S.screen === 'ende' ? total : (S.screen === 'stop' ? S.i + (S.phase === 'geloest' ? 1 : 0) : 0);
+  const now = S.screen === 'stop' && S.phase === 'raetsel' ? S.i : -1;
+  return `<div class="route" aria-label="Fortschritt ${done} von ${total}">` +
+    stops.map((s, k) => `<b class="${k < done ? 'done' : k === now ? 'now' : ''}"></b>`).join('<i></i>') + `</div>`;
+}
+
+function tippBlock(tipps) {
+  const shown = (tipps || []).slice(0, S.tipp);
+  const more = (tipps || []).length > S.tipp;
+  return (shown.length ? `<ul class="tipps">${shown.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
+    (more ? `<button class="ghost" id="tipp" type="button">${S.tipp ? 'Noch ein Tipp' : 'Tipp, bitte'}</button>` : '');
+}
+
+function answerForm(ph) {
+  return `<form id="f" autocomplete="off"><input id="a" placeholder="${esc(ph)}" aria-label="Antwort" autocapitalize="off" spellcheck="false"><button>Prüfen</button></form><p class="msg" id="m" role="status"></p>`;
+}
+
+function check(solutions, onOk) {
+  const f = document.getElementById('f'), a = document.getElementById('a'), m = document.getElementById('m');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = norm(a.value);
+    if (!v) return;
+    const ok = String(solutions).split('|').map(norm).filter(Boolean).some(x => v === x || (x.length > 3 && v.includes(x)));
+    if (ok) onOk();
+    else {
+      const no = ['Leider nein. Versuch es nochmal.', 'Fast? Nein. Nochmal!', 'Nope. Brauchst du einen Tipp?', 'Nein, aber süß, dass du es versuchst.'];
+      m.textContent = no[Math.floor(Math.random() * no.length)];
+      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      a.select();
+    }
+  });
+}
+
+function bindTipp() {
+  const b = document.getElementById('tipp');
+  if (b) b.addEventListener('click', () => go({ tipp: S.tipp + 1 }));
+}
+
+function mapsLink(s) {
+  if (!s.karte) return '';
+  return `<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.karte)}" target="_blank" rel="noopener">Auf der Karte</a>`;
+}
+
+function render() {
+  calc();
+  const W = C.wohnung || {};
+  if (S.screen === 'start') {
+    app.innerHTML = `<div class="hero pop">${heart}<h1>${esc(C.titel)}</h1><p class="soft">${esc(C.begruessung)}</p></div>
+      <button id="go">Beginnen</button>`;
+    document.getElementById('go').onclick = () => go(W.aktiv ? { screen: 'wohnung', tipp: 0, phase: 'raetsel', z: 0 } : { screen: 'stop', i: 0, phase: 'raetsel', tipp: 0 });
+  }
+  else if (S.screen === 'wohnung') {
+    const Z = W.zettel || [], z = S.z || 0, found = Z.slice(0, z).map(x => x.ziffer);
+    const tiles = `<div class="tiles">${Z.map((x, k) => `<span class="${k < z ? 'on' : ''}">${k < z ? esc(x.ziffer) : '?'}</span>`).join('')}</div>`;
+    if (S.phase === 'geloest') {
+      app.innerHTML = `<p class="kicker">Code geknackt</p><div class="card seal pop"><h2>Sehr gut.</h2><p class="riddle">${esc(W.danach)}</p></div>
+        <button id="n">Weiter</button>`;
+      document.getElementById('n').onclick = () => go({ screen: 'stop', i: 0, phase: 'raetsel', tipp: 0 });
+    } else if (z < Z.length) {
+      const x = Z[z];
+      app.innerHTML = `<p class="kicker">Zahl ${z + 1} von ${Z.length}</p>${tiles}
+        <div class="card seal pop">${z === 0 ? `<h2>${esc(W.titel)}</h2><p class="soft">${esc(W.text)}</p>` : '<h2>Gefunden! Und weiter:</h2>'}
+        <p class="riddle">${esc(x.hinweis)}</p>${W.ps ? `<p class="ps">${esc(W.ps)}</p>` : ''}</div>
+        ${answerForm('Gefundene Zahl')}`;
+      document.getElementById('a').setAttribute('inputmode', 'numeric');
+      bindTipp();
+      check(x.ziffer, () => go({ z: z + 1, tipp: 0 }));
+    } else {
+      app.innerHTML = `<p class="kicker">Alle Zahlen gefunden</p>${tiles}
+        <div class="card seal pop"><h2>Und jetzt?</h2><p class="riddle">${esc(W.codeText)}</p>${tippBlock(W.codeTipps)}</div>
+        ${answerForm('Code')}`;
+      document.getElementById('a').setAttribute('inputmode', 'numeric');
+      bindTipp();
+      check(W.code, () => W.danach ? go({ phase: 'geloest', tipp: 0 }) : go({ screen: 'stop', i: 0, phase: 'raetsel', tipp: 0 }));
+    }
+  }
+  else if (S.screen === 'stop') {
+    const s = stops[S.i];
+    const nr = `Stopp ${S.i + 1} von ${stops.length}`;
+    if (S.phase === 'raetsel') {
+      app.innerHTML = `${route()}<p class="kicker">${nr}</p>
+        <div class="card seal pop"><h2>Wohin geht's?</h2><p class="riddle">${esc(s.raetsel)}</p>${s.buchstaben ? `<div class="letters">${[...s.buchstaben].map(ch => `<button type="button" class="lt">${esc(ch)}</button>`).join('')}</div><div class="row center"><button type="button" class="ghost small-btn" id="undo">Letzten löschen</button><button type="button" class="link" id="clr">Alle zurücksetzen</button></div>` : ''}${tippBlock(s.tipps)}</div>
+        ${answerForm('Deine Antwort')}`;
+      bindTipp();
+      if (s.buchstaben) {
+        const inp = document.getElementById('a');
+        const tiles = [...app.querySelectorAll('.lt')]; let used = [];
+        const sync = () => { inp.value = used.map(k => tiles[k].textContent).join(''); tiles.forEach((t, k) => t.classList.toggle('used', used.includes(k))); };
+        tiles.forEach((t, k) => t.onclick = () => { used = used.includes(k) ? used.filter(x => x !== k) : used.concat(k); sync(); });
+        document.getElementById('undo').onclick = () => { used.pop(); sync(); };
+        document.getElementById('clr').onclick = () => { used = []; sync(); };
+      }
+      check(s.loesung, () => go({ phase: 'geloest', tipp: 0 }));
+    } else {
+      const last = S.i === stops.length - 1;
+      app.innerHTML = `${route()}<p class="kicker">Richtig!</p>
+        <div class="card pop"><p class="soft">${esc(s.titel)} <span class="time">· ${esc(s.uhrzeit)}</span></p>
+        <p class="place">${esc(s.ort)}</p>${s.adresse ? `<p class="soft">${esc(s.adresse)}</p>` : ''}
+        <div class="row">${mapsLink(s)}</div></div>
+        <button id="n">${last ? 'Wir sind da' : 'Geschafft, weiter'}</button>`;
+      document.getElementById('n').onclick = () => last ? go({ screen: 'ende' }) : (C.wahl && S.i + 2 === C.wahl.vorStopp) ? go({ screen: 'wahl' }) : go({ i: S.i + 1, phase: 'raetsel', tipp: 0 });
+    }
+  }
+  else if (S.screen === 'wahl') {
+    const V = C.wahl;
+    app.innerHTML = `${route()}<p class="kicker">Kurze Pause</p>
+      <div class="card seal pop"><h2>${esc(V.titel)}</h2><p class="riddle">${esc(V.text)}</p></div>
+      <div class="plans">${V.optionen.map((o, k) => `<button class="plan" data-k="${k}"><b>${esc(o.label)}</b><span>${esc(o.text)}</span></button>`).join('')}</div>`;
+    app.querySelectorAll('.plan').forEach(b => b.onclick = () => go({ plan: V.optionen[+b.dataset.k].plan, screen: 'stop', i: V.vorStopp - 1, phase: 'raetsel', tipp: 0 }));
+  }
+  else if (S.screen === 'ende') {
+    app.innerHTML = `${route()}<div class="hero pop">${heart}<h1>${esc(C.schlussTitel)}</h1><p>${esc(C.schlussText)}</p>
+      ${C.schlussZeichen ? `<p class="bigheart">${esc(C.schlussZeichen)}</p>` : ''}</div>`;
+  }
+  if (S.screen !== 'start') {
+    const nav = document.createElement('div'); nav.className = 'nav';
+    if ((S.hist || []).length) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = 'Zurück'; b.onclick = back; nav.appendChild(b); }
+    const r = document.createElement('button'); r.className = 'link'; r.textContent = 'Von vorne beginnen'; r.onclick = confirmReset; nav.appendChild(r);
+    app.appendChild(nav);
+  }
+}
+
+function confirmReset() {
+  const d = document.createElement('div');
+  d.className = 'dialog';
+  d.innerHTML = `<div class="card"><h2>Neu starten?</h2><p class="soft">Der ganze Fortschritt wird gelöscht.</p><div class="row"><button class="ghost" id="no">Abbrechen</button><button id="yes">Ja, neu</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('#no').onclick = () => d.remove();
+  d.querySelector('#yes').onclick = () => { d.remove(); S.hist = []; go({ screen: 'start', i: 0, phase: 'raetsel', tipp: 0, z: 0 }); S.hist = []; save(); render(); };
+}
+
+calc();
+if (S.screen === 'stop' && !stops[S.i]) S.i = 0;
+render();
+}
+</script>
+</body>
+</html>

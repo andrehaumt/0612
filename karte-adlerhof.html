@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinweis Adlerhof</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Druckkarte A6 quer (148 x 105 mm). Im Browser öffnen, Strg+P, "Hintergrundgrafiken" anhaken. */
+@page{size:148mm 105mm;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card{width:148mm;height:105mm;margin:10mm auto;background:#1c0f1a;color:#fff4f8;display:grid;grid-template-columns:44mm 1fr;overflow:hidden;position:relative}
+.art{background:#e4007c;display:grid;place-items:center}
+.art svg{width:36mm;height:auto}
+.txt{padding:8mm 9mm 7mm 8mm;display:flex;flex-direction:column;gap:3mm}
+.k{color:#ffc65c;font-weight:600;font-size:9pt}
+h1{font-family:Unbounded,sans-serif;font-size:15pt;line-height:1.1;margin:0}
+p{margin:0;font-size:10pt;line-height:1.45}
+.foot{margin-top:auto;font-size:8.5pt;color:#d9bccd;border-top:1px solid #4a2a44;padding-top:2.5mm}
+@media print{body{background:none}.card{margin:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="art">
+    <svg viewBox="0 0 100 130" aria-hidden="true">
+      <!-- Nopal -->
+      <g fill="#0b6b3a" stroke="#fff4f8" stroke-width="1.5">
+        <ellipse cx="50" cy="108" rx="15" ry="20"/>
+        <ellipse cx="30" cy="84" rx="11" ry="15" transform="rotate(-25 30 84)"/>
+        <ellipse cx="70" cy="84" rx="11" ry="15" transform="rotate(25 70 84)"/>
+      </g>
+      <g fill="#ffc65c"><circle cx="45" cy="100" r="1.4"/><circle cx="55" cy="112" r="1.4"/><circle cx="28" cy="80" r="1.4"/><circle cx="72" cy="80" r="1.4"/></g>
+      <g transform="translate(0,16)"><!-- Adler, Silhouette -->
+      <path fill="#1c0f1a" d="M50 70 C42 68 38 60 40 52 L20 40 C14 36 10 28 8 18 C20 26 30 30 40 34 C40 26 44 20 52 18 C56 17 60 19 62 22 L70 21 L64 27 C66 32 66 36 64 40 C74 34 84 28 94 22 C92 32 86 40 78 46 L60 54 C62 62 58 68 50 70Z"/>
+      <circle cx="58" cy="24" r="1.6" fill="#ffc65c"/>
+      <!-- Schlange -->
+      <path d="M68 22 C76 20 80 26 76 30 C72 34 78 38 84 36" fill="none" stroke="#0b6b3a" stroke-width="3" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="k">Pista n.º 1</p>
+    <h1>¿Te acuerdas de mi bandera?</h1>
+    <p>Auf ihr sitzt ein Vogel auf einem Kaktus, eine Schlange im Schnabel. Die Azteken sind ihm gefolgt, bis sie ihr Zuhause gefunden haben.</p>
+    <p>Heute folgst du ihm auch: Unser Frühstück wartet in seinem <b>Hof</b>.</p>
+    <p class="foot">Wohin gehen wir? Tipp die Antwort in die App.</p>
+  </div>
+</div>
+</body>
+</html>
