@@ -9,7 +9,7 @@
    ========================================================================= */
 window.CONFIG = {
   namen: { sie: "Schatz", er: "André" },
-  titel: "Vor 2 Jahren, am 6.12., hast du Ja gesagt.",
+  titel: "Am 06.12 habe ich mein Glück gefunden, danke Amor<2",
   begruessung: "Heute feiern wir das. Ich hab einen ganzen Tag für uns geplant, aber wohin es geht, musst du selbst herausfinden.",
 
   /* ---------- START: ZAHLENSUCHE IN DER WOHNUNG (schon am Abend vorher) ----------
